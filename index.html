@@ -7,10 +7,31 @@
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; background:#fdf6f0; color:#3d1c0a; overflow-x:hidden; }
+body { font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; background:#e8ddd0; color:#3d1c0a; overflow-x:hidden;
+    display:flex; justify-content:center; }
+/* 手机框架 */
+.phone-frame { width:100%; max-width:420px; min-height:100vh; background:#fdf6f0; position:relative;
+    box-shadow:0 0 40px rgba(0,0,0,.2); overflow:hidden; }
+@media(min-width:421px) { .phone-frame { margin:20px auto; border-radius:28px; min-height:auto; } body { padding:20px 0; } }
+
+/* 顶部导航 */
+.top-bar { position:sticky; top:0; z-index:50; background:linear-gradient(135deg,#8b0000,#b91c1c); padding:12px 16px;
+    display:flex; align-items:center; gap:10px; color:#ffd700; font-weight:bold; font-size:15px; }
+.top-bar .back { font-size:20px; cursor:pointer; }
+
+/* 图片占位 */
+.img-place { width:100%; height:200px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-size:60px; color:white; position:relative; overflow:hidden; }
+.img-place.shaoshan { background:url("images/2b21bca312ce1da16348e9ae7c83fe0f~tplv-be4g95zd3a-image.jpeg") center/cover no-repeat;(135deg, #e8965b 0%, #c0392b 50%, #8b0000 100%); }
+.img-place.yuelu { background:url("images/353a547adbef0443dcd27918b0c8e4a7~tplv-be4g95zd3a-image.jpeg") center/cover no-repeat;(135deg, #5b8c5a 0%, #2d6a4f 50%, #1b4332 100%); }
+.img-place.tongdao { background:url("images/bd808cf9974f509bb31d8298a1ce8095~tplv-be4g95zd3a-image.jpeg") center/cover no-repeat;(135deg, #6b705c 0%, #4a4e69 50%, #22223b 100%); }
+.img-place.sangzhi { background:url("images/c7b957615b6d987232a5169145876a7c~tplv-be4g95zd3a-image.jpeg") center/cover no-repeat;(135deg, #9b5de5 0%, #7209b7 50%, #3a0ca3 100%); }
+.img-place .img-label { position:absolute; bottom:12px; left:16px; font-size:14px; background:rgba(0,0,0,.4);
+    padding:4px 12px; border-radius:10px; }
+.img-place .img-icon { filter:drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
 
 .page { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
-        padding:70px 20px; position:relative; text-align:center; }
+        padding:50px 18px 30px; position:relative; text-align:center; }
 h2 { font-size:clamp(22px,5vw,32px); color:#b91c1c; margin-bottom:10px; letter-spacing:2px; }
 h3.st { font-size:13px; color:#c9956b; margin-bottom:24px; font-weight:normal; letter-spacing:3px; }
 
@@ -19,6 +40,30 @@ h3.st { font-size:13px; color:#c9956b; margin-bottom:24px; font-weight:normal; l
     transition:all .3s; letter-spacing:1px; box-shadow:0 4px 20px rgba(204,0,0,.3); }
 .btn:hover { transform:translateY(-2px); box-shadow:0 6px 28px rgba(204,0,0,.5); }
 .btn-gold { background:linear-gradient(135deg,#ffd700,#b8860b); color:#8b0000; border-color:#8b0000; }
+
+
+/* ====== 中国风装饰 ====== */
+.page::before { content:''; position:absolute; top:0;left:0;width:100%;height:100%;
+    background:radial-gradient(circle at 90% 5%, rgba(204,0,0,.04) 0%, transparent 50%),
+               radial-gradient(circle at 10% 95%, rgba(255,215,0,.03) 0%, transparent 50%);
+    pointer-events:none; z-index:0; }
+/* 红色丝带标题框 */
+.ribbon-title { position:relative; display:inline-block; padding:8px 28px; color:#ffd700; 
+    font-weight:bold; font-size:15px; letter-spacing:4px; margin-bottom:16px; }
+.ribbon-title::before, .ribbon-title::after { content:''; position:absolute; top:50%; width:30px; height:2px; background:#cc0000; }
+.ribbon-title::before { left:-30px; } .ribbon-title::after { right:-30px; }
+/* 印章效果 */
+.stamp { display:inline-block; border:3px solid #cc0000; border-radius:8px; padding:6px 16px;
+    color:#cc0000; font-weight:bold; transform:rotate(-5deg); font-size:14px; letter-spacing:2px; }
+/* 卡片装饰线 */
+.content-box { position:relative; }
+.content-box::after { content:''; position:absolute; bottom:0; right:0; width:40px; height:40px;
+    border-right:2px solid rgba(204,0,0,.15); border-bottom:2px solid rgba(204,0,0,.15); border-radius:0 0 12px 0; }
+/* 图片遮罩 */
+.img-place::after { content:''; position:absolute; bottom:0;left:0;width:100%;height:60px;
+    background:linear-gradient(transparent, rgba(0,0,0,.5)); pointer-events:none; }
+/* 金色点缀 */
+.gold-dot { display:inline-block; width:6px;height:6px;border-radius:50%;background:#ffd700;margin:0 6px; }
 
 /* 粒子 */
 .particles { position:fixed; top:0;left:0; width:100%;height:100%; pointer-events:none; z-index:0; }
@@ -103,6 +148,8 @@ h3.st { font-size:13px; color:#c9956b; margin-bottom:24px; font-weight:normal; l
 </style>
 </head>
 <body>
+<div class="phone-frame">
+<div class="top-bar"><span class="back" onclick="history.back()">←</span> 红韵潇湘 · AI导览</div>
 <div class="progress" id="progress"></div>
 <div class="toast" id="toast"></div>
 <div class="particles" id="particles"></div>
@@ -113,7 +160,8 @@ h3.st { font-size:13px; color:#c9956b; margin-bottom:24px; font-weight:normal; l
         <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
     </div>
     <div style="font-size:60px;margin-bottom:10px;">🚩</div>
-    <h1>红韵潇湘</h1>
+    <div class="ribbon-title">★ 红 韵 潇 湘 ★</div>
+    <h1 style="font-size:clamp(24px,5vw,36px);">🇨🇳 湖南红色文化 AI 智能导览</h1>
     <p class="sub">湖南红色文化 AI 智能导览<br>韶山 · 岳麓山 · 通道 · 桑植</p>
     <a href="#p2" class="btn">🇨🇳 开启红色旅程</a>
     <div class="scroll-hint">⌄</div>
@@ -123,6 +171,10 @@ h3.st { font-size:13px; color:#c9956b; margin-bottom:24px; font-weight:normal; l
 <section class="page p2" id="p2">
     <h3 class="st">· 第一站 ·</h3>
     <h2>📍 韶山 · 伟人故里</h2>
+    <div class="stamp">伟人故里</div>
+    <div class="img-place shaoshan fade-in" style="width:90%;max-width:380px;">
+        <span class="img-icon">🏠</span><span class="img-label">毛泽东同志故居 · 韶山</span>
+    </div>
     <div class="content-box fade-in">
         <p>韶山，位于湖南省湘潭市，是一代伟人<b style="color:#cc0000;">毛泽东同志</b>的故乡。1893年12月26日，毛泽东诞生于此，并在此度过了童年和少年时代。如今，韶山是全国爱国主义教育示范基地，年接待游客超<b style="color:#cc0000;">1000万</b>人次。</p>
     </div>
@@ -147,6 +199,10 @@ h3.st { font-size:13px; color:#c9956b; margin-bottom:24px; font-weight:normal; l
 <section class="page p3" id="p3">
     <h3 class="st">· 第二站 ·</h3>
     <h2>📍 长沙 · 岳麓山与橘子洲</h2>
+    <div class="stamp">千年学府</div>
+    <div class="img-place yuelu fade-in" style="width:90%;max-width:380px;">
+        <span class="img-icon">🏛️</span><span class="img-label">岳麓书院 · 橘子洲</span>
+    </div>
     <div class="content-box fade-in">
         <p>岳麓书院创建于<b style="color:#cc0000;">北宋开宝九年（976年）</b>，是千年学府。橘子洲头伫立着青年毛泽东艺术雕塑，高32米，长83米。这里留下了"<b style="color:#cc0000;">问苍茫大地，谁主沉浮</b>"的千古名句。</p>
     </div>
@@ -163,6 +219,10 @@ h3.st { font-size:13px; color:#c9956b; margin-bottom:24px; font-weight:normal; l
 <section class="page p4" id="p4">
     <h3 class="st">· 第三站 ·</h3>
     <h2>📍 通道 · 伟大转折的开端</h2>
+    <div class="stamp">长征转折</div>
+    <div class="img-place tongdao fade-in" style="width:90%;max-width:380px;">
+        <span class="img-icon">🗺️</span><span class="img-label">通道转兵纪念馆</span>
+    </div>
     <div class="content-box fade-in">
         <p>1934年12月，中央红军长征途经湖南通道县。在危急关头召开了<b style="color:#cc0000;">通道会议</b>，毛泽东提出放弃北上、转兵贵州的正确主张，避免了全军覆没的危险。通道转兵被誉为"<b style="color:#cc0000;">伟大转折的开端</b>"，为遵义会议奠定了基础。</p>
     </div>
@@ -178,6 +238,10 @@ h3.st { font-size:13px; color:#c9956b; margin-bottom:24px; font-weight:normal; l
 <section class="page p5" id="p5">
     <h3 class="st">· 第四站 ·</h3>
     <h2>📍 桑植 · 贺龙元帅故里</h2>
+    <div class="stamp">元帅故里</div>
+    <div class="img-place sangzhi fade-in" style="width:90%;max-width:380px;">
+        <span class="img-icon">🎖️</span><span class="img-label">贺龙纪念馆 · 桑植</span>
+    </div>
     <div class="content-box fade-in">
         <p>贺龙（1896-1969），湖南桑植人，<b style="color:#cc0000;">中华人民共和国元帅</b>。两把菜刀闹革命，南昌起义总指挥，长征中率红二方面军。桑植县是湘鄂川黔革命根据地的核心区域。</p>
     </div>
@@ -320,5 +384,15 @@ function showToast(msg){ var t=document.getElementById('toast'); t.textContent=m
 var obs = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:.15});
 document.querySelectorAll('.fade-in').forEach(function(el){ obs.observe(el); });
 </script>
+<!-- 底部导航 -->
+<div style="position:sticky;bottom:0;z-index:50;background:#fff;display:flex;justify-content:space-around;
+    padding:8px 0;border-top:1px solid #eee;font-size:11px;text-align:center;">
+    <a href="#p1" style="text-decoration:none;color:#b91c1c;"><div style="font-size:18px;">🏠</div>首页</a>
+    <a href="#p2" style="text-decoration:none;color:#999;"><div style="font-size:18px;">📍</div>韶山</a>
+    <a href="#p3" style="text-decoration:none;color:#999;"><div style="font-size:18px;">🏛️</div>长沙</a>
+    <a href="#p4" style="text-decoration:none;color:#999;"><div style="font-size:18px;">🗺️</div>通道</a>
+    <a href="#p6" style="text-decoration:none;color:#999;"><div style="font-size:18px;">🤖</div>AI问答</a>
+</div>
+</div>
 </body>
 </html>
